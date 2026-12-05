@@ -1,0 +1,8 @@
+__pycache__/
+*.o
+*.elf
+src/CLEOiOS6.dylib
+src/functions.json
+src/layout.json
+src/menu-assembly.txt
+src/imported-menu-port.json

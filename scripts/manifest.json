@@ -1,0 +1,42 @@
+[
+  {
+    "file": "1_CHEATS_1.csi",
+    "sha256": "157db870aa2fe448d2c94252bd34696d69ee4eeb579d7cfc00f7873b5de614fc",
+    "bytes": 2747
+  },
+  {
+    "file": "1_CHEATS_1.fxt",
+    "sha256": "e62246b9b3e6911a281722eba1fa7518d634f3c3506ac74b71f4bc0bd0860afe",
+    "bytes": 2552
+  },
+  {
+    "file": "Teleport.csi",
+    "sha256": "588b17e23d8e33724ea20cc0217d6288f6a5f82b5591f19987a08dc6eb9408a3",
+    "bytes": 740
+  },
+  {
+    "file": "Trans Fender.csi",
+    "sha256": "2ed2fa467f3549cb7f30afe3b3e32e542ccb38ba74919d01d8ea990016000f0e",
+    "bytes": 16594
+  },
+  {
+    "file": "gtasa_carspawn.csi",
+    "sha256": "72d176827908c40387ec1ccaf04dcb038a50cbe3ea8a542f1a2d13d4f4da6b5b",
+    "bytes": 1821
+  },
+  {
+    "file": "gtasa_carspawn.fxt",
+    "sha256": "4a3bdee0005d80e3a724d4a723659bfa614699682c87c1bf1706aa052483cb4d",
+    "bytes": 114
+  },
+  {
+    "file": "menu weapons v2.csi",
+    "sha256": "2d6d83fee43158926ab057e22bc884882384116c98e8b0597f25935bd86b4d0c",
+    "bytes": 2120
+  },
+  {
+    "file": "menu weapons v2.fxt",
+    "sha256": "c8cf6b17bbdb8320d9bb672ffad99cf2d24b3c40cc6a71aa3e75903a75f6f418",
+    "bytes": 665
+  }
+]

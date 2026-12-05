@@ -1,0 +1,438 @@
+[
+  [
+    "Читы",
+    "Cheats"
+  ],
+  [
+    "Импорт",
+    "Import"
+  ],
+  [
+    "Настройки",
+    "Settings"
+  ],
+  [
+    "Закрыть",
+    "Close"
+  ],
+  [
+    "Назад",
+    "Back"
+  ],
+  [
+    "Запуск / остановка",
+    "Start / stop"
+  ],
+  [
+    "CLEO | НАСТРОЙКИ",
+    "CLEO | SETTINGS"
+  ],
+  [
+    "Разблокировка 60 FPS: ВКЛ",
+    "60 FPS unlock: ON"
+  ],
+  [
+    "Разблокировка 60 FPS: ВЫКЛ",
+    "60 FPS unlock: OFF"
+  ],
+  [
+    "1 НАБОР ОРУЖИЯ 1",
+    "1 WEAPON SET 1"
+  ],
+  [
+    "2 НАБОР ОРУЖИЯ 2",
+    "2 WEAPON SET 2"
+  ],
+  [
+    "3 НАБОР ОРУЖИЯ 3",
+    "3 WEAPON SET 3"
+  ],
+  [
+    "4 НАБОР ОРУЖИЯ 4",
+    "4 WEAPON SET 4"
+  ],
+  [
+    "5 +4 ЧАСА",
+    "5 ADVANCE TIME 4 HOURS"
+  ],
+  [
+    "6 ПРОПУСК МИССИИ",
+    "6 SKIP MISSION"
+  ],
+  [
+    "7 ПОКАЗАТЬ ОТОБРАЖЕНИЯ",
+    "7 SHOW MAPPINGS"
+  ],
+  [
+    "8 НЕУЯЗВИМОСТЬ",
+    "8 INVINCIBILITY"
+  ],
+  [
+    "9 SHOWTAPTOTARGET",
+    "9 SHOW TAP TO TARGET"
+  ],
+  [
+    "10 ПОКАЗ ЗДОРОВЬЯ ПЕДОВ",
+    "10 SHOW TARGET MARKER"
+  ],
+  [
+    "11 ДЕНЬГИ, ЗДОРОВЬЕ, РЕМОНТ",
+    "11 HEALTH, ARMOR AND MONEY"
+  ],
+  [
+    "12 УРОВЕНЬ РОЗЫСКА+2",
+    "12 WANTED LEVEL +2"
+  ],
+  [
+    "13 УБРАТЬ РОЗЫСК",
+    "13 CLEAR WANTED LEVEL"
+  ],
+  [
+    "14 СОЛНЕЧНО",
+    "14 SUNNY WEATHER"
+  ],
+  [
+    "15 ОЧЕНЬ СОЛНЕЧНО",
+    "15 VERY SUNNY WEATHER"
+  ],
+  [
+    "16 ОБЛАЧНОСТЬ",
+    "16 OVERCAST WEATHER"
+  ],
+  [
+    "16 ДОЖДИ",
+    "17 RAIN"
+  ],
+  [
+    "18 ТУМАН",
+    "18 FOG"
+  ],
+  [
+    "19 БЫСТРЫЕ ЧАСЫ",
+    "19 FASTER GAME"
+  ],
+  [
+    "20 БЫСТРЫЙ ТЕМП ИГРЫ",
+    "20 FASTER CLOCK"
+  ],
+  [
+    "21 ЗАМЕДЛИТЬ ТЕМП ИГРЫ",
+    "21 SLOWER CLOCK"
+  ],
+  [
+    "22 ДРАКА ПЕШЕХОДОВ",
+    "22 PEDESTRIAN ATTACKS"
+  ],
+  [
+    "23 ПЕШЕХОДЫ БЬЮТ ТЕБЯ",
+    "23 ARMED PEDESTRIANS"
+  ],
+  [
+    "24 ВООРУЖЕННЫЕ ПЕДЫ",
+    "24 AGGRESSIVE PEDESTRIANS"
+  ],
+  [
+    "25 ТАНК",
+    "25 SPAWN RHINO"
+  ],
+  [
+    "26 BLOODRING BANGER",
+    "26 SPAWN BLOODRING BANGER"
+  ],
+  [
+    "27 RANCHER",
+    "27 SPAWN RANCHER"
+  ],
+  [
+    "28 HOTRING RACER 1",
+    "28 SPAWN HOTRING RACER 1"
+  ],
+  [
+    "29 HOTRING RACER 2",
+    "29 SPAWN HOTRING RACER 2"
+  ],
+  [
+    "30 КАТАФАЛК",
+    "30 SPAWN ROMERO"
+  ],
+  [
+    "31 ЛИМУЗИН",
+    "31 SPAWN STRETCH"
+  ],
+  [
+    "32 МУСОРОВОЗ",
+    "32 SPAWN TRASHMASTER"
+  ],
+  [
+    "33 ГОЛЬФКАР",
+    "33 SPAWN CADDY"
+  ],
+  [
+    "34 ВЗОРВАТЬ АВТО",
+    "34 BLOW UP CARS"
+  ],
+  [
+    "35 МАШИНЫ-НЕВИДИМКИ",
+    "35 INVISIBLE CARS"
+  ],
+  [
+    "36 НЕУПРАВЛЯЕМОЕ АВТО",
+    "36 PERFECT HANDLING"
+  ],
+  [
+    "37 САМОУБИЙСТВО",
+    "37 SUICIDE"
+  ],
+  [
+    "38 ЗЕЛЕНЫЕ СВЕТОФОРЫ",
+    "38 GREEN TRAFFIC LIGHTS"
+  ],
+  [
+    "39 ВОДИТЕЛИ ЛИХАЧИ",
+    "39 AGGRESSIVE TRAFFIC"
+  ],
+  [
+    "40 РОЗОВЫЕ МАШИНЫ",
+    "40 PINK TRAFFIC"
+  ],
+  [
+    "41 ЧЕРНЫЕ МАШИНЫ",
+    "41 BLACK TRAFFIC"
+  ],
+  [
+    "42 ЕЗДА ПО ВОДЕ",
+    "42 CARS ON WATER"
+  ],
+  [
+    "43 ЛЕТАЮЩИЕ ЛОДКИ",
+    "43 FLYING BOATS"
+  ],
+  [
+    "44 ТОЛСТЯК",
+    "44 FAT BODY"
+  ],
+  [
+    "45 КАЧОК",
+    "45 MAXIMUM MUSCLE"
+  ],
+  [
+    "46 ПОВЫШЕНИЕ АЗАРТА",
+    "46 SLIM BODY"
+  ],
+  [
+    "47 ХУДОЙ",
+    "47 ELVIS PEDESTRIANS"
+  ],
+  [
+    "48 ПОВСЮДУ ЭЛВИСЫ",
+    "48 HOSTILE PEDESTRIANS"
+  ],
+  [
+    "49 ВОЙНА ПЕШЕХОДОВ",
+    "49 BEACH PARTY"
+  ],
+  [
+    "50 ПЛЯЖНАЯ ВЕЧЕРИНКА",
+    "50 GANG MEMBERS EVERYWHERE"
+  ],
+  [
+    "51 ВОЙНА БАНД",
+    "51 GANGS CONTROL STREETS"
+  ],
+  [
+    "52 ПОВСЮДУ БАНДА ГРУВ",
+    "52 RECRUIT ANYONE"
+  ],
+  [
+    "53 НИНДЗЯ",
+    "53 CHAOS"
+  ],
+  [
+    "54 ВЕЗДЕ ШЛЮХИ",
+    "54 ALL TAXIS HAVE NITRO"
+  ],
+  [
+    "55 ВЕЗДЕ ПЛОХИЕ АВТО",
+    "55 SMASH TRAFFIC"
+  ],
+  [
+    "56 ВЕЗДЕ СУПЕРКАРЫ",
+    "56 RURAL TRAFFIC"
+  ],
+  [
+    "57 ЛЕТАЮЩЕЕ АВТО",
+    "57 FAST TRAFFIC"
+  ],
+  [
+    "58 ВЫСОКИЙ ВЕЛОПРЫЖОК",
+    "58 CARS CAN FLY"
+  ],
+  [
+    "59 ИСТРЕБИТЕЛЬ",
+    "59 HUGE JUMPS"
+  ],
+  [
+    "60 ЭКРАНОПЛАН",
+    "60 BUNNY HOPS"
+  ],
+  [
+    "61 ХАРАКТЕРИСТИКИ ТАНКА",
+    "61 UNDERWATER BREATHING"
+  ],
+  [
+    "62 НИТРО У ВСЕХ АВТО",
+    "62 CJ NEVER GETS HUNGRY"
+  ],
+  [
+    "63 АНТИГРАВИТАЦИЯ",
+    "63 SUPER PUNCH"
+  ],
+  [
+    "64 ПОЛНОЧЬ 00:00",
+    "64 ALWAYS MIDNIGHT"
+  ],
+  [
+    "65 СУМЕРКИ 21:00",
+    "65 ALWAYS 21:00"
+  ],
+  [
+    "66 ШТОРМ",
+    "66 THUNDERSTORM"
+  ],
+  [
+    "67 ПЕСЧАНАЯ БУРЯ",
+    "67 SANDSTORM"
+  ],
+  [
+    "68 ХИЩНИК",
+    "68 SPAWN HYDRA"
+  ],
+  [
+    "69 ВЫСОКИЙ ПРЫЖОК",
+    "69 SPAWN VORTEX"
+  ],
+  [
+    "70 ПУЛИНЕПРОБИВАЕМЫЙ",
+    "70 ALL CARS HAVE NITRO"
+  ],
+  [
+    "71 ДАЙВИНГ ПОД ВОДОЙ",
+    "71 CARS FLOAT AWAY"
+  ],
+  [
+    "72 ПАРАШЮТ",
+    "72 ALWAYS AIM"
+  ],
+  [
+    "73 РЕАКТИВНЫЙ РАНЕЦ",
+    "73 MAXIMUM RESPECT"
+  ],
+  [
+    "74 КОПАМ НА ВАС ПОФИГ",
+    "74 MAXIMUM SEX APPEAL"
+  ],
+  [
+    "75 +6 ЗВЕЗД РОЗЫСКА",
+    "75 WANTED LEVEL 6"
+  ],
+  [
+    "76 СУПЕРУДАР КУЛАКОМ",
+    "76 NEVER WANTED"
+  ],
+  [
+    "77 ВЕЧНО СЫТ",
+    "77 SPAWN HUNTER"
+  ],
+  [
+    "78 АНАРХИЯ БЕСПОРЯДКИ",
+    "78 SPAWN QUAD"
+  ],
+  [
+    "79 ПОВСЮДУ КЛОУНЫ",
+    "79 SPAWN TANKER"
+  ],
+  [
+    "80 АДРЕНАЛИН",
+    "80 SPAWN DOZER"
+  ],
+  [
+    "81 БЕСКОНЕЧНЫЕ ПУЛИ",
+    "81 STUNT PLANE"
+  ],
+  [
+    "82 СТРЕЛЯТЬ ИЗ МАШИНЫ",
+    "82 SPAWN MONSTER"
+  ],
+  [
+    "83 ПУСТЫЕ УЛИЦЫ",
+    "83 PROSTITUTE ATTRACTION"
+  ],
+  [
+    "84 ДЕРЕВЕНСКИЙ КОСТЮМ",
+    "84 INFINITE AMMO"
+  ],
+  [
+    "85 ЛЮБОГО ПЕДА В БАНДУ",
+    "85 DRIVE-BY AIMING"
+  ],
+  [
+    "86 ДАТЬ БАНДЕ АК-47",
+    "86 RECRUIT ANYONE: AK-47"
+  ],
+  [
+    "87 ДАТЬ БАНДЕ РАКЕТЫ",
+    "87 RECRUIT ANYONE: ROCKETS"
+  ],
+  [
+    "88 УВАЖЕНИЕ+",
+    "88 MAXIMUM STAMINA"
+  ],
+  [
+    "89 СЕКСУАЛЬНОСТЬ+",
+    "89 MAXIMUM WEAPON SKILLS"
+  ],
+  [
+    "90 ВЫНОСЛИВОСТЬ+",
+    "90 MAXIMUM DRIVING SKILLS"
+  ],
+  [
+    "91 НАВЫК НА ОРУЖИЕ+",
+    "91 MAXIMUM BIKE SKILLS"
+  ],
+  [
+    "92 НАВЫК ВОЖДЕНИЯ+",
+    "92 MAXIMUM GAMBLING SKILL"
+  ],
+  [
+    "93 БОЕВОЙ ВЕРТОЛЕТ",
+    "93 UNLIMITED SPRINT"
+  ],
+  [
+    "94 КВАДРОЦИКЛ",
+    "94 PARACHUTE"
+  ],
+  [
+    "95 ТЯГАЧ С ПРИЦЕПОМ",
+    "95 JETPACK"
+  ],
+  [
+    "96 БУЛЬДОЗЕР",
+    "96 VEHICLE REPAIR"
+  ],
+  [
+    "97 АЭРОБАТИЧЕСКИЙ САМОЛЕТ",
+    "97 BASKETBALL MODIFIER"
+  ],
+  [
+    "98 ВЕЗДЕХОД-МОНСТР",
+    "98 GIMP THEME"
+  ],
+  [
+    "99 ТЮНИНГ АВТО",
+    "99 RIOT MODE"
+  ],
+  [
+    "100 ТАКСИ НА НИТРО",
+    "100 PEDS FOLLOW CJ"
+  ]
+]
