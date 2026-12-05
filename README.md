@@ -1,130 +1,154 @@
-# CLEO iOS 6 — Sewerdev · 1.0
+# CLEO iOS 6 | Sewerdev | 1.0
 
 [English](#english) | [Русский](#русский)
 
 ## English
 
-I made this CLEO compatibility layer and in-game overlay for my jailbroken iPad mini running **iOS 6.1.3 and GTA: San Andreas 1.06 (ARMv7)**. I am publishing my current setup as version **1.0**, including the scripts installed on my device.
+CLEO for GTA: San Andreas **1.06 on jailbroken iOS 6**. Built for my iPad mini, with an in-game menu and the scripts from my setup.
+
+[Download 1.0](https://github.com/sewerdev/CLEO-iOS6/releases/tag/1.0)
 
 ### Features
 
-- I open the overlay with one continuous swipe **from the very top to the very bottom, down the center of the screen**.
-- I keep the built-in cheats in one section, with page navigation that wraps in both directions.
-- I can switch the overlay and built-in cheat labels between **Russian and English** in Settings. My choice is saved between launches. Third-party scripts keep their own text and filenames.
-- I load compatible `.csi` scripts manually and `.csa` scripts automatically from `/var/mobile/Documents/CS/`. New files are detected automatically; `.fxt` files supply script text.
-- I provide on-screen directional buttons, confirmation and exit for supported mobile touch commands. This is a compatibility subset, not a full Android CLEO implementation or a nine-zone touch grid.
-- I include a 30/60 FPS option and a link to [my Telegram channel](https://t.me/VestronVulture). The FPS setting does not guarantee a constant 60 FPS on an A5.
-- I attach my overlay beside the game's rendering view to avoid triggering framebuffer layout changes when opening menus.
+- Open the menu by swiping **from the top edge to the bottom edge, down the center of the screen**.
+- Built-in cheats in one section. Pages wrap in both directions.
+- Russian and English menu text. Change the language in Settings; the choice stays after restarting. Third-party scripts keep their own text.
+- Automatic detection of new scripts in `/var/mobile/Documents/CS/`. Launch `.csi` files from the menu; `.csa` files start automatically. Keep matching `.fxt` files alongside them.
+- On-screen arrows, confirm and exit buttons for supported mobile script controls.
+- A 30/60 FPS setting. Constant 60 FPS on an A5 is not guaranteed.
+- [Telegram: @VestronVulture](https://t.me/VestronVulture).
 
-### My bundled scripts
+### Included scripts
 
-| File | Purpose |
+| File | What it does |
 | --- | --- |
-| `1_CHEATS_1.csi` + `.fxt` | Original cheat script; recognized and represented by the built-in Cheats section |
-| `gtasa_carspawn.csi` + `.fxt` | Vehicle spawner; original title “GTASA by HAF” |
-| `menu weapons v2.csi` + `.fxt` | Weapon menu; original title “All Weapons” |
+| `1_CHEATS_1.csi` + `.fxt` | Original cheat script, shown through the built-in Cheats section |
+| `gtasa_carspawn.csi` + `.fxt` | Vehicle spawner, GTASA by HAF |
+| `menu weapons v2.csi` + `.fxt` | Weapon menu, All Weapons |
 | `Teleport.csi` | Teleport menu |
-| `Trans Fender.csi` | Vehicle tuning menu |
+| `Trans Fender.csi` | Vehicle tuning |
 
-I preserve the original scripts and their authorship. My authorship is the iOS compatibility work and overlay, not the third-party scripts. I have not included Mission Selector: native mission creation is still unsupported.
+The scripts keep their original files and credits. My work is the iOS support and overlay. Mission Selector is not included because native mission launching is not supported yet.
 
 ### Installation
 
-1. I use a jailbroken device with Cydia Substrate and GTA SA **1.06, ARMv7**. The build uses fixed addresses for that executable; other versions are unsupported.
-2. I fully close GTA SA and back up any existing CLEO files and saves.
-3. I copy **both** files from `tweak/` to `/Library/MobileSubstrate/DynamicLibraries/`:
-   - `CLEOiOS6.dylib`
-   - `CLEOiOS6.plist`
-4. I copy the `.csi` and `.fxt` files from `scripts/` to `/var/mobile/Documents/CS/`, creating that folder if necessary. I give `mobile` read access to these files and write access to the CS folder. Standard file permissions are `644`, folders `755`; I do not make everything `777`.
-5. I launch GTA SA, load my save, then swipe all the way down the center. In **Settings → Language / Язык** I switch RU/EN.
+Requires **GTA SA 1.06, ARMv7, a jailbreak and Cydia Substrate**. The build uses addresses from this game version. Other versions are unsupported.
 
-I can copy these files over USB using AFC2 and a file manager. I do not need SSH or a game IPA from this repository. For removal, I close the game and remove the two tweak files; I can keep my script folder.
+1. Fully close GTA SA. Back up your saves and any existing CLEO files.
+2. Copy `CLEOiOS6.dylib` and `CLEOiOS6.plist` from `tweak/` to `/Library/MobileSubstrate/DynamicLibraries/`.
+3. Copy the `.csi` and `.fxt` files from `scripts/` to `/var/mobile/Documents/CS/`. Create the folder if needed.
+4. Make sure `mobile` can read the files and write to the CS folder. Usual permissions: `644` for files, `755` for folders.
+5. Start the game, load a save and swipe down the center from edge to edge. The language switch is in **Settings → Language / Язык**.
 
-### Limits of 1.0
+Files can be copied over USB with AFC2 and a file manager. SSH is optional. To uninstall, close the game and remove the two files from DynamicLibraries. The scripts can stay in CS.
 
-I tested this setup on an iPad mini 1 with iOS 6.1.3 and GTA SA 1.06. I do not claim support for every mobile CLEO opcode, every device, or newer game builds. The Import button currently refreshes script discovery; it is not a system file picker. I install additional scripts by copying them to CS. Native thread/mission creation is rejected. I keep third-party script languages unchanged when switching the overlay language.
+### What to expect from 1.0
 
-The release does not include GTA executables, game assets, saves, device identifiers, or a full SilentPatch port. Existing modifications to my game executable are not distributed here; the settings toggle patches the supported in-memory FPS cap.
+Tested on **iPad mini 1, iOS 6.1.3, GTA SA 1.06**. This build supports some mobile CLEO commands, not every Android script. There is no nine-zone touch grid. Native thread and mission creation are blocked.
 
-### Screenshots from my iPad
+The Import button refreshes the script list. To add a script, copy it into CS; there is no file picker yet. Changing the menu language does not translate third-party scripts.
 
-![My CLEO menu](docs/images/menu.png)
-![My built-in cheats](docs/images/cheats.png)
-![English interface](docs/images/settings-en.png)
+The overlay sits beside the game's rendering view so opening it does not trigger framebuffer layout changes.
+
+Game files, saves and a full SilentPatch port are not included. Separate edits to my game executable are not part of this release. The FPS toggle changes the supported frame cap in memory.
+
+### Screenshots
+
+Taken on my iPad.
+
+![CLEO menu](docs/images/menu.png)
+![Built-in cheats](docs/images/cheats.png)
+![English settings](docs/images/settings-en.png)
 
 ### Build
 
-I use Python 3, LLVM 17 (`clang` and `ld.lld` on PATH), Keystone and Capstone:
+Requirements: Python 3, LLVM 17 with `clang` and `ld.lld` on PATH, Keystone and Capstone.
+
+Run from the repository root:
 
 ```sh
 python -m pip install -r requirements.txt
 python build.py
 ```
 
-The result is `tweak/CLEOiOS6.dylib`. I build from the repository root. The build checks that the linked runtime contains no unresolved ELF relocation sections. This is a custom ARMv7 Mach-O builder, not a standard Theos project.
+Output: `tweak/CLEOiOS6.dylib`. The build checks for unsupported ELF relocations. It uses a custom ARMv7 Mach-O builder.
 
 ## Русский
 
-Я сделал этот слой совместимости CLEO и игровое меню для своего iPad mini с джейлбрейком, **iOS 6.1.3 и GTA: San Andreas 1.06 (ARMv7)**. Выкладываю свою текущую сборку как **1.0**, вместе со скриптами, которые стоят у меня.
+CLEO для GTA: San Andreas **1.06 на iOS 6 с джейлбрейком**. Сборка для моего iPad mini: игровое меню и скрипты, которые стоят у меня.
+
+[Скачать 1.0](https://github.com/sewerdev/CLEO-iOS6/releases/tag/1.0)
 
 ### Возможности
 
-- Я открываю меню одним непрерывным свайпом **от самого верха до самого низа экрана по центру**.
-- Встроенные читы собраны в одном разделе. Страницы листаются в обе стороны по кругу.
-- В настройках я переключаю меню и названия встроенных читов между **русским и английским**. Выбор сохраняется после перезапуска. Текст и имена сторонних скриптов остаются авторскими.
-- Совместимые `.csi` я запускаю вручную, `.csa` запускаются автоматически. Папка — `/var/mobile/Documents/CS/`. Новые файлы подхватываются автоматически, текст скриптов берётся из `.fxt`.
-- Для поддерживаемых мобильных команд есть экранные стрелки, выбор и выход. Это часть совместимости с мобильным CLEO; сетку из девяти сенсорных областей я не добавлял.
-- В настройках есть 30/60 FPS и [мой Telegram-канал](https://t.me/VestronVulture). Постоянные 60 FPS на A5 я не обещаю.
-- Меню находится рядом с игровым представлением, чтобы его открытие не вызывало пересоздание игрового кадрового буфера.
+- Открытие меню по свайпу **от верхнего края до нижнего по центру экрана**.
+- Встроенные читы в одном разделе. Страницы листаются в обе стороны по кругу.
+- Русский и английский язык меню. Переключение в настройках, выбор сохраняется после перезапуска. У сторонних скриптов остаётся свой текст.
+- Автоматический поиск новых скриптов в `/var/mobile/Documents/CS/`. Файлы `.csi` запускаются через меню, `.csa` запускаются сами. Файлы `.fxt` нужно класть рядом со скриптами.
+- Экранные стрелки, выбор и выход для поддерживаемых команд мобильных скриптов.
+- Переключатель 30/60 FPS. Постоянные 60 кадров на A5 не гарантируются.
+- [Telegram: @VestronVulture](https://t.me/VestronVulture).
 
 ### Скрипты в комплекте
 
-| Файл | Назначение |
+| Файл | Для чего |
 | --- | --- |
-| `1_CHEATS_1.csi` + `.fxt` | Исходный чит-скрипт; распознаётся и представлен встроенным разделом «Читы» |
-| `gtasa_carspawn.csi` + `.fxt` | Спавнер машин, авторское название «GTASA by HAF» |
-| `menu weapons v2.csi` + `.fxt` | Меню оружия, авторское название «All Weapons» |
-| `Teleport.csi` | Меню телепортации |
-| `Trans Fender.csi` | Меню тюнинга |
+| `1_CHEATS_1.csi` + `.fxt` | Исходный чит-скрипт, представлен встроенным разделом Читы |
+| `gtasa_carspawn.csi` + `.fxt` | Спавнер машин, GTASA by HAF |
+| `menu weapons v2.csi` + `.fxt` | Меню оружия, All Weapons |
+| `Teleport.csi` | Телепорт |
+| `Trans Fender.csi` | Тюнинг машин |
 
-Я сохраняю исходные скрипты и авторство. Моя работа — совместимость с iOS и оверлей, а не авторство сторонних скриптов. Mission Selector я не включал: запуск нативных миссий пока не поддерживается.
+Скрипты сохранены в исходном виде, с авторскими именами и подписями. Моя работа здесь: поддержка iOS и оверлей. Mission Selector пока не включён, запуск нативных миссий ещё не поддерживается.
 
 ### Установка
 
-1. Я использую устройство с джейлбрейком, Cydia Substrate и GTA SA **1.06, ARMv7**. В сборке фиксированные адреса этого исполняемого файла; другие версии не поддерживаются.
-2. Я полностью закрываю GTA SA и сохраняю копии старых файлов CLEO и сохранений.
-3. Я копирую **оба** файла из `tweak/` в `/Library/MobileSubstrate/DynamicLibraries/`: `CLEOiOS6.dylib` и `CLEOiOS6.plist`.
-4. Файлы `.csi` и `.fxt` из `scripts/` я кладу в `/var/mobile/Documents/CS/`. Если папки нет — создаю её. Пользователю `mobile` нужен доступ на чтение файлов и запись в папку CS. Обычные права: файлы `644`, папки `755`.
-5. Я запускаю игру, загружаю сохранение и делаю полный свайп сверху вниз по центру. В **Настройки → Language / Язык** переключаю RU/EN.
+Нужны **GTA SA 1.06, ARMv7, джейлбрейк и Cydia Substrate**. В сборке используются адреса этой версии игры. Другие версии не поддерживаются.
 
-Я могу скопировать файлы по USB через AFC2 и файловый менеджер; SSH не обязателен. Для удаления закрываю игру и удаляю два файла твика. Папку со скриптами можно оставить.
+1. Полностью закрой игру. Сохрани копии сохранений и старых файлов CLEO.
+2. Скопируй `CLEOiOS6.dylib` и `CLEOiOS6.plist` из `tweak/` в `/Library/MobileSubstrate/DynamicLibraries/`.
+3. Файлы `.csi` и `.fxt` из `scripts/` положи в `/var/mobile/Documents/CS/`. Если папки нет, создай её.
+4. Пользователю `mobile` нужен доступ на чтение файлов и запись в папку CS. Обычные права: `644` для файлов, `755` для папок.
+5. Запусти игру, загрузи сохранение и проведи пальцем сверху вниз по центру, от края до края. Язык меняется в **Настройки → Language / Язык**.
 
-### Ограничения 1.0
+Файлы можно перекинуть по USB через AFC2 и файловый менеджер. SSH не обязателен. Для удаления закрой игру и удали два файла из DynamicLibraries. Скрипты в CS можно оставить.
 
-Я проверял сборку на iPad mini 1 с iOS 6.1.3 и GTA SA 1.06. Совместимость со всеми командами Android CLEO, устройствами и версиями игры я не заявляю. Кнопка «Импорт» сейчас обновляет список скриптов, а не открывает системный выбор файлов. Новые скрипты я добавляю копированием в CS. Создание нативных потоков и миссий отклоняется. Переключение языка меню не переводит сторонние скрипты.
+### Что работает в 1.0
 
-В релизе нет исполняемых файлов GTA, игровых ресурсов, сохранений, идентификаторов устройства и полного порта SilentPatch. Мои отдельные изменения исполняемого файла игры сюда не входят; переключатель в настройках меняет поддерживаемый лимит FPS в памяти игры.
+Сборка проверена на **iPad mini 1, iOS 6.1.3 и GTA SA 1.06**. Поддерживается часть команд мобильного CLEO, поэтому не каждый Android-скрипт запустится. Сетки из девяти сенсорных областей нет. Создание нативных потоков и миссий заблокировано.
+
+Кнопка Импорт обновляет список скриптов. Новые файлы нужно копировать в CS, выбора файлов через меню пока нет. Смена языка меню не переводит сторонние скрипты.
+
+Оверлей расположен рядом с игровым представлением, чтобы открытие меню не вызывало пересоздание кадрового буфера.
+
+Игровых файлов, сохранений и полного порта SilentPatch в комплекте нет. Отдельные изменения моего исполняемого файла игры сюда не входят. Переключатель FPS меняет поддерживаемый лимит кадров в памяти.
+
+### Скриншоты
+
+Сняты на моём iPad. Посмотреть можно выше, в английском разделе.
 
 ### Сборка
 
-Я использую Python 3, LLVM 17 (`clang` и `ld.lld` в PATH), Keystone и Capstone:
+Нужны Python 3, LLVM 17 с `clang` и `ld.lld` в PATH, Keystone и Capstone.
+
+Запуск из корня репозитория:
 
 ```sh
 python -m pip install -r requirements.txt
 python build.py
 ```
 
-Результат — `tweak/CLEOiOS6.dylib`. Сборку запускаю из корня репозитория. Сборщик проверяет отсутствие неподдерживаемых ELF-релокаций. Это собственный сборщик ARMv7 Mach-O, а не проект Theos.
+Готовый файл: `tweak/CLEOiOS6.dylib`. Сборщик проверяет отсутствие неподдерживаемых ELF-релокаций. Для ARMv7 Mach-O используется собственный сборщик.
 
 ## Credits / Авторы
 
-I publish my iOS adaptation as **Sewerdev** / Свою адаптацию для iOS я публикую как **Sewerdev**.
+iOS support and overlay / Поддержка iOS и оверлей: **Sewerdev**.
 
-- Original cheat script: **Slogon111** (`1_CHEATS_1`).
-- Vehicle spawner: **HAF**, as credited by its supplied text.
-- The other bundled scripts retain their original binaries and embedded credits; I do not assign unknown authors or claim them as my own.
-- Opcode metadata: [Sanny Builder Library](https://github.com/sannybuilder/library), `sa_mobile` definitions. I use this data for command validation.
-- Hooking dependency: Cydia Substrate / `MSHookFunction`; not bundled.
-- GTA: San Andreas belongs to Rockstar Games. This is an unofficial modification.
+- Original cheat script / Исходный чит-скрипт: **Slogon111** (`1_CHEATS_1`).
+- Vehicle spawner / Спавнер машин: **HAF**, as credited in its text / указан в тексте скрипта.
+- Other scripts retain their embedded credits. Unknown authors are not attributed to Sewerdev. / У остальных скриптов сохранены авторские подписи. Скрипты с неизвестным автором не приписываются Sewerdev.
+- Command definitions / Описания команд: [Sanny Builder Library](https://github.com/sannybuilder/library), `sa_mobile`.
+- Hooking / Перехват функций: Cydia Substrate, `MSHookFunction`. Substrate is not bundled / Substrate в комплект не входит.
+- GTA: San Andreas belongs to Rockstar Games. This is an unofficial mod. / GTA: San Andreas принадлежит Rockstar Games. Это неофициальный мод.
 
-See [THIRD_PARTY.md](THIRD_PARTY.md) for the scope of licensing and bundled files.
+Licensing details / Подробности о лицензиях: [THIRD_PARTY.md](THIRD_PARTY.md).
