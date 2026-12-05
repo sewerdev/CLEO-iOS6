@@ -4,7 +4,7 @@
 
 ## English
 
-CLEO for GTA: San Andreas **1.06 on jailbroken iOS 6**. Built for my iPad mini, with an in-game menu and the scripts from my setup.
+CLEO for **32-bit ARMv7 devices running jailbroken iOS 6 and GTA: San Andreas 1.06**. An in-game menu and the scripts from my setup. Tested on iPad mini 1; other 32-bit devices have not been tested yet.
 
 [Download 1.0](https://github.com/sewerdev/CLEO-iOS6/releases/tag/1.0)
 
@@ -30,7 +30,20 @@ CLEO for GTA: San Andreas **1.06 on jailbroken iOS 6**. Built for my iPad mini, 
 
 The scripts keep their original files and credits. My work is the iOS support and overlay. Mission Selector is not included because native mission launching is not supported yet.
 
-### Installation
+### Install a DEB
+
+Choose one package from [release 1.0](https://github.com/sewerdev/CLEO-iOS6/releases/tag/1.0):
+
+| Package | Contents |
+| --- | --- |
+| [CLEO-iOS6-1.0-core.deb](https://github.com/sewerdev/CLEO-iOS6/releases/download/1.0/CLEO-iOS6-1.0-core.deb) | CLEO only, no scripts |
+| [CLEO-iOS6-1.0-with-scripts.deb](https://github.com/sewerdev/CLEO-iOS6/releases/download/1.0/CLEO-iOS6-1.0-with-scripts.deb) | CLEO and all five scripts listed below |
+
+Both packages use the same package ID, so install **one**, not both. Cydia Substrate must already be installed. Close GTA SA and back up your scripts and saves first. Open the downloaded DEB in iFile and choose Installer, or install it as root with `dpkg -i /path/to/package.deb`. Then reopen GTA SA. The package puts the tweak and optional scripts in the right folders.
+
+Bundled scripts are marked as configuration files to preserve local edits during upgrades. Removing the tweak normally keeps those files; a purge removes them. Imported scripts and saves are not part of the package.
+
+### Manual installation
 
 Requires **GTA SA 1.06, ARMv7, a jailbreak and Cydia Substrate**. The build uses addresses from this game version. Other versions are unsupported.
 
@@ -71,11 +84,13 @@ python -m pip install -r requirements.txt
 python build.py
 ```
 
+To build both DEB variants from the current tweak, run `python build_deb.py`. Packages appear in `packages/`. The DEB builder uses only Python standard-library modules and gzip for old dpkg versions.
+
 Output: `tweak/CLEOiOS6.dylib`. The build checks for unsupported ELF relocations. It uses a custom ARMv7 Mach-O builder.
 
 ## Русский
 
-CLEO для GTA: San Andreas **1.06 на iOS 6 с джейлбрейком**. Сборка для моего iPad mini: игровое меню и скрипты, которые стоят у меня.
+CLEO для **32-битных устройств ARMv7 с iOS 6, джейлбрейком и GTA: San Andreas 1.06**. Игровое меню и скрипты из моей сборки. Проверено на iPad mini 1, остальные 32-битные устройства пока не проверялись.
 
 [Скачать 1.0](https://github.com/sewerdev/CLEO-iOS6/releases/tag/1.0)
 
@@ -101,7 +116,20 @@ CLEO для GTA: San Andreas **1.06 на iOS 6 с джейлбрейком**. С
 
 Скрипты сохранены в исходном виде, с авторскими именами и подписями. Моя работа здесь: поддержка iOS и оверлей. Mission Selector пока не включён, запуск нативных миссий ещё не поддерживается.
 
-### Установка
+### Установка через DEB
+
+Выбери один пакет из [релиза 1.0](https://github.com/sewerdev/CLEO-iOS6/releases/tag/1.0):
+
+| Пакет | Что внутри |
+| --- | --- |
+| [CLEO-iOS6-1.0-core.deb](https://github.com/sewerdev/CLEO-iOS6/releases/download/1.0/CLEO-iOS6-1.0-core.deb) | Только CLEO, без скриптов |
+| [CLEO-iOS6-1.0-with-scripts.deb](https://github.com/sewerdev/CLEO-iOS6/releases/download/1.0/CLEO-iOS6-1.0-with-scripts.deb) | CLEO и все пять скриптов из списка ниже |
+
+Это две версии одного пакета, ставить нужно **одну**. Cydia Substrate уже должен быть установлен. Перед установкой закрой GTA SA и сделай копию скриптов и сохранений. Открой скачанный DEB в iFile и нажми Installer. Другой вариант: установка от root командой `dpkg -i /путь/к/пакету.deb`. Потом заново открой игру. Твик и скрипты попадут в нужные папки автоматически.
+
+Скрипты из комплекта отмечены как файлы настроек, чтобы сохранять локальные правки при обновлении. При обычном удалении твика они остаются, при полном удалении через purge удаляются. Импортированные скрипты и сохранения в пакет не входят.
+
+### Установка вручную
 
 Нужны **GTA SA 1.06, ARMv7, джейлбрейк и Cydia Substrate**. В сборке используются адреса этой версии игры. Другие версии не поддерживаются.
 
@@ -137,6 +165,8 @@ CLEO для GTA: San Andreas **1.06 на iOS 6 с джейлбрейком**. С
 python -m pip install -r requirements.txt
 python build.py
 ```
+
+Два DEB-пакета из готового твика собираются командой `python build_deb.py`. Результат появится в `packages/`. Для упаковки достаточно стандартной библиотеки Python. Внутри используется gzip для старых версий dpkg.
 
 Готовый файл: `tweak/CLEOiOS6.dylib`. Сборщик проверяет отсутствие неподдерживаемых ELF-релокаций. Для ARMv7 Mach-O используется собственный сборщик.
 
