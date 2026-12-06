@@ -88,6 +88,10 @@ To build both DEB variants from the current tweak, run `python build_deb.py`. Pa
 
 Output: `tweak/CLEOiOS6.dylib`. The build checks for unsupported ELF relocations. It uses a custom ARMv7 Mach-O builder.
 
+### USB debug launch
+
+A direct debugserver launch can start GTA without Substrate or CLEO. If the files are installed but the menu never opens, close GTA and launch it normally from its icon first. For Windows USB debugging, use `python tools/launch_usb_windows.py`. Requires Apple Mobile Device Support, AFC2, and an already mounted developer disk image matching iOS. The helper explicitly loads the installed CLEO dylib; it does not install files or modify saves. It does not repair Substrate system-wide. Verified on iPad mini 1: the game loaded, the overlay opened, and five scripts were discovered. The swipe itself was not retested in this check.
+
 ## Русский
 
 CLEO для **32-битных устройств ARMv7 с iOS 6, джейлбрейком и GTA: San Andreas 1.06**. Игровое меню и скрипты из моей сборки. Проверено на iPad mini 1, остальные 32-битные устройства пока не проверялись.
@@ -140,6 +144,10 @@ CLEO для **32-битных устройств ARMv7 с iOS 6, джейлбр�
 5. Запусти игру, загрузи сохранение и проведи пальцем сверху вниз по центру, от края до края. Язык меняется в **Настройки → Language / Язык**.
 
 Файлы можно перекинуть по USB через AFC2 и файловый менеджер. SSH не обязателен. Для удаления закрой игру и удали два файла из DynamicLibraries. Скрипты в CS можно оставить.
+
+### Запуск по USB для отладки
+
+При прямом запуске через debugserver GTA может стартовать без Substrate и CLEO. Если файлы установлены, а меню не открывается, полностью закрой игру и сначала запусти её обычным способом с иконки. Для отладки по USB на Windows: `python tools/launch_usb_windows.py`. Нужны Apple Mobile Device Support, AFC2 и уже подключённый образ разработчика под свою iOS. Утилита явно загружает установленный CLEO, файлы и сохранения не меняет. Системную загрузку Substrate она не чинит. Проверено на iPad mini 1: игра загрузилась, меню открылось, найдено пять скриптов. Сам свайп в этой проверке повторно не тестировался.
 
 ### Что работает в 1.0
 

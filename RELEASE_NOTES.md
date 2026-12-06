@@ -29,3 +29,9 @@ CLEO для 32-битных устройств ARMv7 с iOS 6, джейлбре�
 Доступны два DEB: **core** ставит только CLEO, **with-scripts** добавляет пять скриптов. Выбери один. Нужен Cydia Substrate. Закрой игру, установи пакет через Installer в iFile или от root через `dpkg -i`, затем снова открой GTA SA.
 
 В ZIP есть файлы для ручной установки, исходники и README на двух языках. Запуск нативных миссий/потоков и другие версии игры не поддерживаются. Постоянные 60 FPS не гарантируются.
+
+## 1.0 update / Обновление 1.0
+
+Added a Windows USB debug launcher that explicitly loads CLEO. This fixes the observed debug launch without CLEO. Added troubleshooting in English and Russian. The tweak binary and both DEB installers are unchanged.
+
+Добавлена утилита запуска по USB на Windows с явной загрузкой CLEO. Исправлен обнаруженный запуск через отладчик без CLEO. В README добавлено пояснение на русском и английском. Бинарник твика и оба DEB не изменены.
