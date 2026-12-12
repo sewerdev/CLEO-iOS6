@@ -41,14 +41,14 @@ def build(with_scripts):
     description='CLEO overlay and compatibility layer for GTA SA 1.06 on iOS 6.'
     if with_scripts:description+=' Includes the bundled mobile scripts.'
     size=sum(len(data) for _,data,*_ in payload if data is not None)
-    control=(f'Package: {PACKAGE}\nName: CLEO iOS 6'+(' + Scripts' if with_scripts else '')+f'\nVersion: 1.0\nArchitecture: iphoneos-arm\nMaintainer: Sewerdev <sewerdev@users.noreply.github.com>\nAuthor: Sewerdev\nSection: Tweaks\nPriority: optional\nDepends: mobilesubstrate, firmware (>= 6.0), firmware (<< 7.0)\nInstalled-Size: {(size+1023)//1024}\nHomepage: https://github.com/sewerdev/CLEO-iOS6\nDescription: {description}\n Russian and English overlay, swipe activation and FPS setting.\n Requires the ARMv7 GTA SA 1.06 executable.\n').encode()
+    control=(f'Package: {PACKAGE}\nName: CLEO iOS 6'+(' + Scripts' if with_scripts else '')+f'\nVersion: 1.1\nArchitecture: iphoneos-arm\nMaintainer: Sewerdev <sewerdev@users.noreply.github.com>\nAuthor: Sewerdev\nSection: Tweaks\nPriority: optional\nDepends: mobilesubstrate, firmware (>= 6.0), firmware (<< 7.0)\nInstalled-Size: {(size+1023)//1024}\nHomepage: https://github.com/sewerdev/CLEO-iOS6\nDescription: {description}\n Russian and English overlay, swipe activation and FPS setting.\n Requires the ARMv7 GTA SA 1.06 executable.\n').encode()
     md5=''.join(hashlib.md5(data).hexdigest()+'  '+name+'\n' for name,data,*_ in payload if data is not None).encode()
     metadata=[('control',control,0o644,0,0),('md5sums',md5,0o644,0,0)]
     if with_scripts:
         # Preserve user edits when upgrading/removing the package. Purge removes conffiles.
         configs=''.join('/'+name+'\n' for name,data,*_ in payload if name.startswith('var/') and data is not None).encode()
         metadata.append(('conffiles',configs,0o644,0,0))
-    output=ROOT/'packages'/('CLEO-iOS6-1.0-with-scripts.deb' if with_scripts else 'CLEO-iOS6-1.0-core.deb')
+    output=ROOT/'packages'/('CLEO-iOS6-1.1-with-scripts.deb' if with_scripts else 'CLEO-iOS6-1.1-core.deb')
     output.parent.mkdir(exist_ok=True)
     output.write_bytes(ar([('debian-binary',b'2.0\n'),('control.tar.gz',tar_gz(metadata)),('data.tar.gz',tar_gz(payload))]))
     print(output.name,output.stat().st_size,'bytes')

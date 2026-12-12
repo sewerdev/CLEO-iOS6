@@ -6,22 +6,14 @@ __attribute__((visibility("default"))) u32 rt_ui_active(void**api,u32*ui){
  void*app=((void*(*)(const char*))api[6])("UIApplication");app=ui_msg(api,app,"sharedApplication");
  return (u32)ui_msg(api,app,"applicationState")==0&&ui[7]&&ui_msg(api,(void*)ui[7],"window")!=0;
 }
+#include "swipe.h"
 __attribute__((visibility("default"))) u32 rt_gesture(void**api,u32*ui,void*recognizer){
- if(ui[29]||!rt_ui_active(api,ui)){ui[14]=0;return 0;}
+ if(!rt_ui_active(api,ui)||ui[3]){ui[14]=0;return 0;}
  u32 state=(u32)ui_msg(api,recognizer,"state");void*view=(void*)ui[7];UiRect rect;UiPoint point,delta;
  ((void(*)(UiRect*,void*,void*))api[21])(&rect,view,ui_sel(api,"bounds"));
  ((void(*)(UiPoint*,void*,void*,void*))api[21])(&point,recognizer,ui_sel(api,"locationInView:"),view);
  ((void(*)(UiPoint*,void*,void*,void*))api[21])(&delta,recognizer,ui_sel(api,"translationInView:"),view);
- float width=rect.width,height=rect.height,center=width*.5f;
- if(!(width>100&&height>100)){ui[14]=0;return 0;}
- if(state==1){float x=point.x-delta.x,y=point.y-delta.y;ui[14]=(x>=center-width*.08f&&x<=center+width*.08f&&y>=-2&&y<=32);*(float*)&ui[15]=point.y;ui[19]++;}
- if(state==1||state==2||state==3){
-  if(point.x<center-width*.10f||point.x>center+width*.10f||point.y+12<*(float*)&ui[15])ui[14]=0;
-  *(float*)&ui[15]=point.y;
- }
- if(state==3){u32 accept=ui[14]&&point.y>=height-32&&delta.y>=height-64;ui[14]=0;if(accept)ui[17]++;else ui[16]++;return accept;}
- if(state>=4)ui[14]=0;
- return 0;
+ return cleo_swipe_step(ui,rect.width,rect.height,state,point.x,point.y,point.x-delta.x,point.y-delta.y);
 }
 static void import_scan_root(Context*c,const char*root){
  void*d=((void*(*)(const char*))c->api[16])(root);if(!d)return;

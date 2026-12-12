@@ -1,37 +1,21 @@
-# CLEO iOS 6 | 1.0
+# CLEO iOS 6 | 1.1
 
 ## English
 
-CLEO overlay for 32-bit ARMv7 devices with jailbroken iOS 6 and GTA SA 1.06. Tested on iPad mini 1; other devices have not been tested yet.
+Fixed swipe activation: simultaneous gesture handling, no game-touch delays, recognition at the bottom edge before touch-up, and access while script controls are active. Full downward center swipe is still required. Confirmed working on my iPad mini 1.
 
-- Full-length downward center swipe to open the menu.
-- Russian and English interface, saved language setting.
-- Built-in cheats, cyclic page navigation and automatic script discovery.
-- On-screen arrows, confirm and exit for supported mobile commands.
-- 30/60 FPS option and Telegram link.
-- Original cheat, vehicle spawn, weapons, teleport and tuning scripts, with credits retained.
+Added an optional Windows AFC2 startup repair for supported GTA executables when the jailbreak does not inject CLEO. It backs up and patches the game header; run it separately after installing the tweak and closing GTA. Details and rollback instructions are in README. The DEBs install the updated tweak normally through Substrate.
 
-Two DEB installers are available: **core** installs only CLEO; **with-scripts** includes the five bundled scripts. Choose one package. Requires Cydia Substrate. Close the game, install using iFile Installer or root `dpkg -i`, then reopen GTA SA.
+Download one DEB: **core** for CLEO only or **with-scripts** for CLEO and the five bundled scripts. Package version is 1.1 with the same package ID, so it upgrades 1.0. Existing script edits remain conffiles. ZIP includes sources, tools, scripts and bilingual documentation.
 
-The ZIP includes the manual installation files, source and bilingual README. Native mission/thread creation and other game versions are unsupported. Constant 60 FPS is not guaranteed.
+Requires GTA SA 1.06, 32-bit ARMv7, jailbroken iOS 6 and Cydia Substrate. Other devices are untested. Other game versions and native mission/thread creation are unsupported. Constant 60 FPS is not guaranteed.
 
 ## Русский
 
-CLEO для 32-битных устройств ARMv7 с iOS 6, джейлбрейком и GTA SA 1.06. Проверено на iPad mini 1, остальные устройства пока не проверялись.
+Исправлено открытие по свайпу: совместная обработка жестов, отсутствие задержек игровых касаний, срабатывание у нижнего края до отпускания пальца и открытие при активных кнопках скрипта. Открытие по полному свайпу сверху вниз по центру. Проверено на моём iPad mini 1.
 
-- Открытие по полному свайпу сверху вниз по центру.
-- Русский и английский интерфейс с сохранением языка.
-- Встроенные читы, страницы по кругу и автоматический поиск скриптов.
-- Экранные стрелки, выбор и выход для поддерживаемых мобильных команд.
-- Переключатель 30/60 FPS и ссылка на Telegram.
-- Скрипты читов, спавнера, оружия, телепорта и тюнинга с сохранением авторства.
+Добавлена необязательная утилита исправления запуска по AFC2 на Windows, если джейлбрейк не загружает CLEO. Она сохраняет резервную копию и меняет заголовок поддерживаемого исполняемого файла GTA. Запускается отдельно после установки твика, при закрытой игре. Подробности и откат описаны в README. DEB устанавливают обновлённый твик обычным способом через Substrate.
 
-Доступны два DEB: **core** ставит только CLEO, **with-scripts** добавляет пять скриптов. Выбери один. Нужен Cydia Substrate. Закрой игру, установи пакет через Installer в iFile или от root через `dpkg -i`, затем снова открой GTA SA.
+Выбери один DEB: **core** без скриптов или **with-scripts** с пятью скриптами. Версия пакета 1.1, идентификатор прежний: можно обновиться с 1.0. Локальные правки скриптов сохраняются как conffiles. В ZIP есть исходники, утилиты, скрипты и инструкция на двух языках.
 
-В ZIP есть файлы для ручной установки, исходники и README на двух языках. Запуск нативных миссий/потоков и другие версии игры не поддерживаются. Постоянные 60 FPS не гарантируются.
-
-## 1.0 update / Обновление 1.0
-
-Added a Windows USB debug launcher that explicitly loads CLEO. This fixes the observed debug launch without CLEO. Added troubleshooting in English and Russian. The tweak binary and both DEB installers are unchanged.
-
-Добавлена утилита запуска по USB на Windows с явной загрузкой CLEO. Исправлен обнаруженный запуск через отладчик без CLEO. В README добавлено пояснение на русском и английском. Бинарник твика и оба DEB не изменены.
+Нужны GTA SA 1.06, 32-битный ARMv7, iOS 6 с джейлбрейком и Cydia Substrate. Другие устройства не проверены. Другие версии игры и запуск нативных миссий/потоков не поддерживаются. Постоянные 60 FPS не гарантируются.

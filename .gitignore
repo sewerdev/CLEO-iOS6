@@ -6,3 +6,5 @@ src/functions.json
 src/layout.json
 src/menu-assembly.txt
 src/imported-menu-port.json
+
+cleo-startup-backups/

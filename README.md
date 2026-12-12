@@ -1,12 +1,12 @@
-# CLEO iOS 6 | Sewerdev | 1.0
+# CLEO iOS 6 | Sewerdev | 1.1
 
 [English](#english) | [Русский](#русский)
 
 ## English
 
-CLEO for **32-bit ARMv7 devices running jailbroken iOS 6 and GTA: San Andreas 1.06**. An in-game menu and the scripts from my setup. Tested on iPad mini 1; other 32-bit devices have not been tested yet.
+CLEO for **32-bit ARMv7 devices running jailbroken iOS 6 and GTA: San Andreas 1.16**. An in-game menu and the scripts from my setup. Tested on iPad mini 1; other 32-bit devices have not been tested yet.
 
-[Download 1.0](https://github.com/sewerdev/CLEO-iOS6/releases/tag/1.0)
+[Download 1.1](https://github.com/sewerdev/CLEO-iOS6/releases/tag/1.1)
 
 ### Features
 
@@ -32,12 +32,12 @@ The scripts keep their original files and credits. My work is the iOS support an
 
 ### Install a DEB
 
-Choose one package from [release 1.0](https://github.com/sewerdev/CLEO-iOS6/releases/tag/1.0):
+Choose one package from [release 1.1](https://github.com/sewerdev/CLEO-iOS6/releases/tag/1.1):
 
 | Package | Contents |
 | --- | --- |
-| [CLEO-iOS6-1.0-core.deb](https://github.com/sewerdev/CLEO-iOS6/releases/download/1.0/CLEO-iOS6-1.0-core.deb) | CLEO only, no scripts |
-| [CLEO-iOS6-1.0-with-scripts.deb](https://github.com/sewerdev/CLEO-iOS6/releases/download/1.0/CLEO-iOS6-1.0-with-scripts.deb) | CLEO and all five scripts listed below |
+| [CLEO-iOS6-1.1-core.deb](https://github.com/sewerdev/CLEO-iOS6/releases/download/1.1/CLEO-iOS6-1.1-core.deb) | CLEO only, no scripts |
+| [CLEO-iOS6-1.1-with-scripts.deb](https://github.com/sewerdev/CLEO-iOS6/releases/download/1.1/CLEO-iOS6-1.1-with-scripts.deb) | CLEO and all five scripts listed below |
 
 Both packages use the same package ID, so install **one**, not both. Cydia Substrate must already be installed. Close GTA SA and back up your scripts and saves first. Open the downloaded DEB in iFile and choose Installer, or install it as root with `dpkg -i /path/to/package.deb`. Then reopen GTA SA. The package puts the tweak and optional scripts in the right folders.
 
@@ -45,7 +45,7 @@ Bundled scripts are marked as configuration files to preserve local edits during
 
 ### Manual installation
 
-Requires **GTA SA 1.06, ARMv7, a jailbreak and Cydia Substrate**. The build uses addresses from this game version. Other versions are unsupported.
+Requires **GTA SA 1.16, ARMv7, a jailbreak and Cydia Substrate**. The build uses addresses from this game version. Other versions are unsupported.
 
 1. Fully close GTA SA. Back up your saves and any existing CLEO files.
 2. Copy `CLEOiOS6.dylib` and `CLEOiOS6.plist` from `tweak/` to `/Library/MobileSubstrate/DynamicLibraries/`.
@@ -55,15 +55,15 @@ Requires **GTA SA 1.06, ARMv7, a jailbreak and Cydia Substrate**. The build uses
 
 Files can be copied over USB with AFC2 and a file manager. SSH is optional. To uninstall, close the game and remove the two files from DynamicLibraries. The scripts can stay in CS.
 
-### What to expect from 1.0
+### What to expect from 1.1
 
-Tested on **iPad mini 1, iOS 6.1.3, GTA SA 1.06**. This build supports some mobile CLEO commands, not every Android script. There is no nine-zone touch grid. Native thread and mission creation are blocked.
+Tested on **iPad mini 1, iOS 6.1.3, GTA SA 1.16**. This build supports some mobile CLEO commands, not every Android script. There is no nine-zone touch grid. Native thread and mission creation are blocked.
 
 The Import button refreshes the script list. To add a script, copy it into CS; there is no file picker yet. Changing the menu language does not translate third-party scripts.
 
 The overlay sits beside the game's rendering view so opening it does not trigger framebuffer layout changes.
 
-Game files, saves and a full SilentPatch port are not included. Separate edits to my game executable are not part of this release. The FPS toggle changes the supported frame cap in memory.
+Game files, saves and a full SilentPatch port are not included. The optional startup repair tool edits only the load commands in a supported game executable. The FPS toggle changes the supported frame cap in memory.
 
 ### Screenshots
 
@@ -88,15 +88,24 @@ To build both DEB variants from the current tweak, run `python build_deb.py`. Pa
 
 Output: `tweak/CLEOiOS6.dylib`. The build checks for unsupported ELF relocations. It uses a custom ARMv7 Mach-O builder.
 
-### USB debug launch
+### Changes in 1.1
 
-A direct debugserver launch can start GTA without Substrate or CLEO. If the files are installed but the menu never opens, close GTA and launch it normally from its icon first. For Windows USB debugging, use `python tools/launch_usb_windows.py`. Requires Apple Mobile Device Support, AFC2, and an already mounted developer disk image matching iOS. The helper explicitly loads the installed CLEO dylib; it does not install files or modify saves. It does not repair Substrate system-wide. Verified on iPad mini 1: the game loaded, the overlay opened, and five scripts were discovered. The swipe itself was not retested in this check.
+- The swipe can run alongside the game's gesture recognizers without delaying game touches.
+- It opens the menu when the finger reaches the lower edge band, without waiting for touch-up. Slight hand drift is allowed. Short, upward and off-center swipes are rejected.
+- Script controls no longer block opening the main CLEO menu.
+- Repeated open/close checks kept the game view's bounds, frame and transform unchanged. The updated swipe was confirmed working on my iPad mini 1.
+
+### If the menu still does not open
+
+First fully close GTA and launch it from its icon. Substrate must load the installed tweak. A direct debugserver launch can skip it; Windows users can run `python tools/launch_usb_windows.py` for that case. This debug launcher needs Apple Mobile Device Support, AFC2 and an already mounted developer disk image matching iOS.
+
+On my custom iOS setup, normal launches also skipped Substrate injection. I fixed that copy of GTA by adding a weak dependency on the installed CLEO library. The optional `python tools/fix_startup_windows.py` applies the same repair over AFC2 without a developer image. Close GTA first and install the DEB before running it. The tool checks the supported ARMv7 executable layout, saves the original executable in `cleo-startup-backups/`, and verifies the write. It changes the game's Mach-O header. Keep the backup for rollback. To undo, close GTA and copy that backup over the game executable at the path printed by the tool. Saves and graphics settings are untouched. This repair is separate from the DEB installer and does not fix Substrate system-wide.
 
 ## Русский
 
-CLEO для **32-битных устройств ARMv7 с iOS 6, джейлбрейком и GTA: San Andreas 1.06**. Игровое меню и скрипты из моей сборки. Проверено на iPad mini 1, остальные 32-битные устройства пока не проверялись.
+CLEO для **32-битных устройств ARMv7 с iOS 6, джейлбрейком и GTA: San Andreas 1.16**. Игровое меню и скрипты из моей сборки. Проверено на iPad mini 1, остальные 32-битные устройства пока не проверялись.
 
-[Скачать 1.0](https://github.com/sewerdev/CLEO-iOS6/releases/tag/1.0)
+[Скачать 1.1](https://github.com/sewerdev/CLEO-iOS6/releases/tag/1.1)
 
 ### Возможности
 
@@ -122,12 +131,12 @@ CLEO для **32-битных устройств ARMv7 с iOS 6, джейлбр�
 
 ### Установка через DEB
 
-Выбери один пакет из [релиза 1.0](https://github.com/sewerdev/CLEO-iOS6/releases/tag/1.0):
+Выбери один пакет из [релиза 1.1](https://github.com/sewerdev/CLEO-iOS6/releases/tag/1.1):
 
 | Пакет | Что внутри |
 | --- | --- |
-| [CLEO-iOS6-1.0-core.deb](https://github.com/sewerdev/CLEO-iOS6/releases/download/1.0/CLEO-iOS6-1.0-core.deb) | Только CLEO, без скриптов |
-| [CLEO-iOS6-1.0-with-scripts.deb](https://github.com/sewerdev/CLEO-iOS6/releases/download/1.0/CLEO-iOS6-1.0-with-scripts.deb) | CLEO и все пять скриптов из списка ниже |
+| [CLEO-iOS6-1.1-core.deb](https://github.com/sewerdev/CLEO-iOS6/releases/download/1.1/CLEO-iOS6-1.1-core.deb) | Только CLEO, без скриптов |
+| [CLEO-iOS6-1.1-with-scripts.deb](https://github.com/sewerdev/CLEO-iOS6/releases/download/1.1/CLEO-iOS6-1.1-with-scripts.deb) | CLEO и все пять скриптов из списка ниже |
 
 Это две версии одного пакета, ставить нужно **одну**. Cydia Substrate уже должен быть установлен. Перед установкой закрой GTA SA и сделай копию скриптов и сохранений. Открой скачанный DEB в iFile и нажми Installer. Другой вариант: установка от root командой `dpkg -i /путь/к/пакету.deb`. Потом заново открой игру. Твик и скрипты попадут в нужные папки автоматически.
 
@@ -135,7 +144,7 @@ CLEO для **32-битных устройств ARMv7 с iOS 6, джейлбр�
 
 ### Установка вручную
 
-Нужны **GTA SA 1.06, ARMv7, джейлбрейк и Cydia Substrate**. В сборке используются адреса этой версии игры. Другие версии не поддерживаются.
+Нужны **GTA SA 1.16, ARMv7, джейлбрейк и Cydia Substrate**. В сборке используются адреса этой версии игры. Другие версии не поддерживаются.
 
 1. Полностью закрой игру. Сохрани копии сохранений и старых файлов CLEO.
 2. Скопируй `CLEOiOS6.dylib` и `CLEOiOS6.plist` из `tweak/` в `/Library/MobileSubstrate/DynamicLibraries/`.
@@ -145,19 +154,28 @@ CLEO для **32-битных устройств ARMv7 с iOS 6, джейлбр�
 
 Файлы можно перекинуть по USB через AFC2 и файловый менеджер. SSH не обязателен. Для удаления закрой игру и удали два файла из DynamicLibraries. Скрипты в CS можно оставить.
 
-### Запуск по USB для отладки
+### Что изменилось в 1.1
 
-При прямом запуске через debugserver GTA может стартовать без Substrate и CLEO. Если файлы установлены, а меню не открывается, полностью закрой игру и сначала запусти её обычным способом с иконки. Для отладки по USB на Windows: `python tools/launch_usb_windows.py`. Нужны Apple Mobile Device Support, AFC2 и уже подключённый образ разработчика под свою iOS. Утилита явно загружает установленный CLEO, файлы и сохранения не меняет. Системную загрузку Substrate она не чинит. Проверено на iPad mini 1: игра загрузилась, меню открылось, найдено пять скриптов. Сам свайп в этой проверке повторно не тестировался.
+- Свайп работает одновременно с игровыми жестами и не задерживает касания в игре.
+- Меню открывается, когда палец дошёл до нижнего края. Отпускания ждать не нужно. Небольшое отклонение руки допускается, короткие, обратные и боковые свайпы отсеиваются.
+- Управление запущенным скриптом больше не блокирует открытие главного меню CLEO.
+- После нескольких открытий и закрытий размеры, положение и поворот игрового представления остались прежними. Работа обновлённого свайпа подтверждена на моём iPad mini 1.
 
-### Что работает в 1.0
+### Если меню не открывается
 
-Сборка проверена на **iPad mini 1, iOS 6.1.3 и GTA SA 1.06**. Поддерживается часть команд мобильного CLEO, поэтому не каждый Android-скрипт запустится. Сетки из девяти сенсорных областей нет. Создание нативных потоков и миссий заблокировано.
+Полностью закрой GTA и запусти её с иконки. Установленный твик должен загрузить Substrate. При прямом запуске через debugserver он может пропускаться. Для такого случая на Windows есть `python tools/launch_usb_windows.py`. Нужны Apple Mobile Device Support, AFC2 и уже подключённый образ разработчика под свою iOS.
+
+На моей нестандартной сборке iOS Substrate пропускался и при обычном запуске. Для этой копии GTA я добавил слабую зависимость от установленной библиотеки CLEO. Необязательная утилита `python tools/fix_startup_windows.py` делает то же по AFC2, без образа разработчика. Сначала установи DEB и полностью закрой GTA. Утилита проверяет расположение кода поддерживаемой ARMv7-сборки, сохраняет исходный исполняемый файл в `cleo-startup-backups/` и проверяет результат записи. Она меняет заголовок Mach-O игры. Сохрани резервную копию для отката. Для отката закрой GTA и скопируй резервную копию поверх исполняемого файла игры по пути, который напечатала утилита. Сохранения и настройки графики не меняются. Этот фикс запуска применяется отдельно от DEB и не чинит Substrate во всей системе.
+
+### Что работает в 1.1
+
+Сборка проверена на **iPad mini 1, iOS 6.1.3 и GTA SA 1.16**. Поддерживается часть команд мобильного CLEO, поэтому не каждый Android-скрипт запустится. Сетки из девяти сенсорных областей нет. Создание нативных потоков и миссий заблокировано.
 
 Кнопка Импорт обновляет список скриптов. Новые файлы нужно копировать в CS, выбора файлов через меню пока нет. Смена языка меню не переводит сторонние скрипты.
 
 Оверлей расположен рядом с игровым представлением, чтобы открытие меню не вызывало пересоздание кадрового буфера.
 
-Игровых файлов, сохранений и полного порта SilentPatch в комплекте нет. Отдельные изменения моего исполняемого файла игры сюда не входят. Переключатель FPS меняет поддерживаемый лимит кадров в памяти.
+Игровых файлов, сохранений и полного порта SilentPatch в комплекте нет. Необязательная утилита исправления запуска меняет только команды загрузки в поддерживаемом исполняемом файле игры. Переключатель FPS меняет поддерживаемый лимит кадров в памяти.
 
 ### Скриншоты
 

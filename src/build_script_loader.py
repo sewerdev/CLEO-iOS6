@@ -82,9 +82,18 @@ a=a[:start]+'lifecycle_hook:\npush {r4,r5,r6,lr}\nmov r4,r0\nadr.w r12,draw_orig
 # Register the timer callback on the existing delegate class.
 register=adr('r0','poll:')+call('_sel_registerName')+'mov r1,r0\nmov r0,r5\nadr.w r2,poll_ui\norr r2,r2,#1\n'+adr('r3','v@:@')+call('_class_addMethod')
 needle='mov r0,r5\n'+call('_objc_registerClassPair')
+# The game's recognizers must not make the CLEO pan fail.
+register+=adr('r0','gestureRecognizer:shouldRecognizeSimultaneouslyWithGestureRecognizer:')+call('_sel_registerName')+'mov r1,r0\nmov r0,r5\nadr.w r2,gesture_simultaneous\norr r2,r2,#1\n'+adr('r3','c@:@@')+call('_class_addMethod')
+a+='gesture_simultaneous:\nmovs r0,#1\nbx lr\n'
 a=a.replace(needle,register+needle,1)
 a=a.replace(cls('UISwipeGestureRecognizer'),cls('UIPanGestureRecognizer'),1)
 a=a.replace('movs r2,#4\n'+msg('setDirection:'),'str r5,[r4,#0x30]\nmovs r2,#1\n'+msg('setMinimumNumberOfTouches:')+'mov r0,r5\nmovs r2,#1\n'+msg('setMaximumNumberOfTouches:'),1)
+needle='mov r0,r7\nmov r2,r5\n'+msg('addGestureRecognizer:')
+assert needle in a
+pan_options='mov r0,r5\nldr r2,[r4,#4]\n'+msg('setDelegate:')
+for selector in ['setDelaysTouchesBegan:','setDelaysTouchesEnded:']:
+ pan_options+='mov r0,r5\nmovs r2,#0\n'+msg(selector)
+a=a.replace(needle,pan_options+needle,1)
 # A repeating main-run-loop timer services USB requests without touching OpenGL.
 lo,hi=struct.unpack('<II',struct.pack('<d',.05))
 timer='sub sp,#16\nldr r0,[r4,#4]\nstr r0,[sp]\n'+adr('r0','poll:')+call('_sel_registerName')+'str r0,[sp,#4]\nmovs r0,#0\nstr r0,[sp,#8]\nmovs r0,#1\nstr r0,[sp,#12]\n'+cls('NSTimer')+imm('r2',lo)+imm('r3',hi)+msg('scheduledTimerWithTimeInterval:target:selector:userInfo:repeats:')+'str r0,[r4,#0x34]\nadd sp,#16\n'
